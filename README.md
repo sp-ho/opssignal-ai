@@ -1,4 +1,4 @@
-# OpsSignal AI — Intelligent Telecom Network Monitoring & Incident Analysis
+# OpsSignal AI - Intelligent Telecom Network Monitoring & Incident Analysis
 
 OpsSignal AI is an AI-powered telecom network monitoring and incident analysis platform that combines machine learning, agentic AI, and REST APIs to identify unusual network behavior and generate actionable troubleshooting insights.
 
