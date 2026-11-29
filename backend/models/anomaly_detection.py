@@ -1,4 +1,3 @@
-
 """Isolation Forest anomaly detection for telecom network metrics."""
 
 import pandas as pd

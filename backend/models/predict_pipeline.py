@@ -1,4 +1,3 @@
-
 """Load a trained model and predict telecom anomalies."""
 
 from pathlib import Path
