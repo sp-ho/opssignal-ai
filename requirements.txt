@@ -21,6 +21,8 @@ langgraph
 langchain
 langchain-google-genai
 google-genai>=3.3.0
+langchain-text-splitters
+langchain-chroma
 
 # Environment configuration
 python-dotenv

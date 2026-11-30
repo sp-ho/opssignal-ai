@@ -20,7 +20,6 @@ __pycache__/
 notebooks/
 tests/
 frontend/
-knowledge_base/
 
 # Generated local artifacts
 artifacts/

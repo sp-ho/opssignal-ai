@@ -16,6 +16,9 @@ COPY backend/ ./backend/
 # Copy telecom dataset
 COPY data/ ./data/
 
+# Copy RAG knowledge base
+COPY knowledge_base/ ./knowledge_base/
+
 # Train the ML model inside the container
 RUN python -m backend.models.train_pipeline
 
