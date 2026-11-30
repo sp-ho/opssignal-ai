@@ -282,7 +282,7 @@ Generated model files and the ChromaDB database are runtime artifacts. They may 
 
 ### Prerequisites
 
-- Python 3.11 or a compatible version supported by the dependencies
+- Python 3.12 or a compatible version supported by the dependencies
 - Node.js and npm
 - Angular CLI
 - Docker Desktop
@@ -466,37 +466,17 @@ The current test suite has passed **16 tests**.
 
 Tests cover the implemented backend and machine-learning functionality. External Gemini calls should be treated separately from deterministic unit tests so that the test suite does not depend on live model availability.
 
-## Screenshots
-
-Screenshots can be added to the repository to demonstrate the working application.
-
-Suggested folder:
-
-```text
-docs/
-└── screenshots/
-    ├── dashboard.png
-    ├── anomaly-detection.png
-    ├── ai-incident-analysis.png
-    └── api-documentation.png
-```
-
-Once the screenshots have been added, include them in this README:
-
-```markdown
 ## Application Screenshots
 
 ### Dashboard
-![OpsSignal AI Dashboard](docs/screenshots/dashboard.png)
+![OpsSignal AI Dashboard](docs/img/opssignal-ai_1.png)
 
 ### Anomaly Detection
-![Anomaly Detection](docs/screenshots/anomaly-detection.png)
+![Anomaly Detection](docs/img/opssignal-ai_2.png)
 
 ### AI Incident Analysis
-![AI Incident Analysis](docs/screenshots/ai-incident-analysis.png)
+![AI Incident Analysis](docs/img/opssignal-ai_4.png)
 ```
-
-Use screenshots from the actual running application rather than mockups.
 
 ## Current Limitations
 
@@ -536,10 +516,3 @@ This project explores practical implementation of:
 - Docker containerization
 - End-to-end AI application architecture
 
-## Disclaimer
-
-OpsSignal AI is an educational and portfolio project. It uses synthetic data and generated AI recommendations. It is not intended to replace professional network monitoring, incident management, or operational decision-making systems.
-
-## License
-
-Add the license appropriate for your repository before distributing or reusing the project.
