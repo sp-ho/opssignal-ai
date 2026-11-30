@@ -4,8 +4,6 @@ OpsSignal AI is an AI-powered telecom network monitoring and troubleshooting pro
 
 The project demonstrates an end-to-end applied AI engineering workflow, from synthetic data generation and model evaluation to API development, AI-assisted incident analysis, and containerized deployment.
 
-> **Project status:** This is a portfolio prototype using synthetic telecom metrics. It is not connected to a live telecom network or production monitoring system.
-
 ## Features
 
 ### Machine Learning
@@ -476,7 +474,7 @@ Tests cover the implemented backend and machine-learning functionality. External
 
 ### AI Incident Analysis
 ![AI Incident Analysis](docs/img/opssignal-ai_4.png)
-```
+
 
 ## Current Limitations
 
