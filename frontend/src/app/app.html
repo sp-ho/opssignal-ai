@@ -1,0 +1,306 @@
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">O</div>
+      <div>
+        <h2>OpsSignal AI</h2>
+        <span>Network Intelligence</span>
+      </div>
+    </div>
+
+    <nav class="navigation">
+      <p class="nav-heading">WORKSPACE</p>
+      <a class="nav-item active">▦ Dashboard</a>
+      <a class="nav-item">◈ Anomaly Detection</a>
+      <a class="nav-item">◎ Incident Analysis</a>
+      <a class="nav-item">⌁ Network Metrics</a>
+
+      <p class="nav-heading second-heading">SYSTEM</p>
+      <a class="nav-item">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      Backend connected
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="breadcrumb">WORKSPACE / DASHBOARD</p>
+        <h1>{{ dashboardTitle }}</h1>
+      </div>
+
+      <div class="system-status">
+        <span class="status-dot"></span>
+        API Connected
+      </div>
+    </header>
+
+    <section class="welcome-section">
+      <div>
+        <h2>Network Overview</h2>
+        <p>Monitor telecom performance and detect potential network anomalies.</p>
+      </div>
+      <span class="date-label">INTERACTIVE DEMO</span>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="metrics-grid">
+
+      <article class="metric-card">
+        <div class="metric-heading">
+          <span>Network Traffic</span>
+          <span class="metric-icon blue">↗</span>
+        </div>
+        <div class="metric-value">
+          {{ metrics.traffic_mbps }} <small>Mbps</small>
+        </div>
+        <p class="metric-description">Current traffic volume</p>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-heading">
+          <span>Network Latency</span>
+          <span class="metric-icon purple">◷</span>
+        </div>
+        <div class="metric-value">
+          {{ metrics.latency_ms }} <small>ms</small>
+        </div>
+        <p class="metric-description">Average response time</p>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-heading">
+          <span>Packet Loss</span>
+          <span class="metric-icon orange">⌁</span>
+        </div>
+        <div class="metric-value">
+          {{ metrics.packet_loss_pct }}<small>%</small>
+        </div>
+        <p class="metric-description">Packet loss percentage</p>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-heading">
+          <span>CPU Utilization</span>
+          <span class="metric-icon green">▥</span>
+        </div>
+        <div class="metric-value">
+          {{ metrics.cpu_utilization_pct }}<small>%</small>
+        </div>
+        <p class="metric-description">Network resource utilization</p>
+      </article>
+
+    </section>
+
+    <!-- Analysis overview -->
+    <section class="content-grid">
+
+      <!-- Anomaly Detection -->
+      <article class="panel anomaly-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Anomaly Detection</h3>
+            <p>Machine learning monitoring</p>
+          </div>
+
+          @if (result) {
+            <span
+              class="tag"
+              [class.warning]="result.predicted_anomaly === 1"
+              [class.normal]="result.predicted_anomaly === 0">
+              {{ result.predicted_anomaly === 1 ? 'Warning' : 'Normal' }}
+            </span>
+          } @else {
+            <span class="tag">Awaiting analysis</span>
+          }
+        </div>
+
+        @if (result) {
+          <div class="anomaly-content">
+            <div
+                class="anomaly-symbol"
+                [class.warning]="result?.predicted_anomaly === 1"
+                [class.normal]="result?.predicted_anomaly === 0">
+              {{ result.predicted_anomaly === 1 ? '!' : '✓' }}
+            </div>
+            <div>
+              <h4>
+                {{ result.predicted_anomaly === 1
+                  ? 'Anomaly detected'
+                  : 'No anomaly detected' }}
+              </h4>
+              <p>{{ result.status }}</p>
+            </div>
+          </div>
+        } @else {
+          <div class="ai-placeholder">
+            <div class="ai-symbol">◈</div>
+            <h4>Awaiting network metrics</h4>
+            <p>Submit your metrics to run the Isolation Forest model.</p>
+          </div>
+        }
+
+        <div class="detail-row">
+          <span>Detection model</span>
+          <strong>Isolation Forest</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Active connections</span>
+          <strong>{{ metrics.active_connections | number }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Detection status</span>
+          <strong>
+            {{ result ? result.status : 'Not analyzed' }}
+          </strong>
+        </div>
+      </article>
+
+      <!-- AI Incident Analysis -->
+      <article class="panel ai-panel">
+        <div class="panel-header">
+          <div>
+            <h3>AI Incident Analysis</h3>
+            <p>Gemini-powered troubleshooting</p>
+          </div>
+          <span class="tag ai-tag">AI ENGINE</span>
+        </div>
+
+        <form class="incident-form" (ngSubmit)="analyzeIncident()">
+
+          <h4>Network Metrics Input</h4>
+          <p>Enter network measurements to analyze a potential incident.</p>
+
+          <div class="form-grid">
+
+            <label>
+              Traffic (Mbps)
+              <input
+                type="number"
+                name="traffic"
+                [(ngModel)]="metrics.traffic_mbps"
+                min="0"
+                required
+              />
+            </label>
+
+            <label>
+              Latency (ms)
+              <input
+                type="number"
+                name="latency"
+                [(ngModel)]="metrics.latency_ms"
+                min="0"
+                required
+              />
+            </label>
+
+            <label>
+              Packet Loss (%)
+              <input
+                type="number"
+                name="packetLoss"
+                [(ngModel)]="metrics.packet_loss_pct"
+                min="0"
+                max="100"
+                step="0.1"
+                required
+              />
+            </label>
+
+            <label>
+              CPU Utilization (%)
+              <input
+                type="number"
+                name="cpu"
+                [(ngModel)]="metrics.cpu_utilization_pct"
+                min="0"
+                max="100"
+                step="0.1"
+                required
+              />
+            </label>
+
+            <label>
+              Active Connections
+              <input
+                type="number"
+                name="connections"
+                [(ngModel)]="metrics.active_connections"
+                min="0"
+                required
+              />
+            </label>
+
+          </div>
+
+          <button
+            type="submit"
+            class="analyze-button"
+            [disabled]="loading"
+          >
+            {{ loading ? 'Analyzing...' : '✧ Analyze Incident' }}
+          </button>
+
+        </form>
+
+        @if (loading) {
+          <div class="analysis-result">
+            <p>Running anomaly detection and generating AI analysis...</p>
+          </div>
+        }
+
+        @if (errorMessage) {
+          <div class="analysis-result error-message">
+            <h4>Analysis failed</h4>
+            <p>{{ errorMessage }}</p>
+          </div>
+        }
+
+        <!-- @if (result) {
+          <div class="analysis-result">
+            <h4>Gemini Incident Analysis</h4>
+            <div class="analysis-text">{{ result.incident_analysis }}</div>
+          </div>
+        } -->
+
+        
+        @if (result) {
+          <div class="analysis-result">
+            <div class="result-heading">
+              <div>
+                <span class="result-eyebrow">GEMINI AI REPORT</span>
+                <h4>Incident Analysis</h4>
+              </div>
+
+              <span class="result-status"
+                [class.warning]="result.predicted_anomaly === 1">
+                {{ result.status }}
+              </span>
+            </div>
+
+            <div class="analysis-text" [innerHTML]="analysisHtml"></div>
+          </div>
+        }
+
+
+      </article>
+
+    </section>
+
+    <footer class="footer">
+      OpsSignal AI · Intelligent Network Operations
+      <span>Portfolio Demonstration</span>
+    </footer>
+
+  </main>
+</div>

@@ -1,0 +1,29 @@
+# Data processing and analysis
+numpy
+pandas
+matplotlib
+seaborn
+statsmodels
+scikit-learn
+joblib
+
+# Jupyter notebooks
+jupyter
+
+# API and validation
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+
+# AI agent orchestration
+langgraph
+langchain
+langchain-google-genai
+google-genai>=3.3.0
+
+# Environment configuration
+python-dotenv
+
+# Testing
+pytest

@@ -1,10 +1,13 @@
 """FastAPI application for OpsSignal AI."""
 
+import pandas as pd
+import logging
+
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from backend.api.schemas import (
     TelecomMetrics,
@@ -15,6 +18,8 @@ from backend.api.schemas import (
 from backend.models.anomaly_detection import predict_anomalies
 from backend.models.model_persistence import load_model
 from backend.agent.incident_agent import incident_agent
+
+logger = logging.getLogger(__name__)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -45,7 +50,13 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:4200"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/health")
 def health_check():
@@ -183,8 +194,9 @@ def analyze_incident(metrics: TelecomMetrics):
         ) from exc
 
     except Exception as exc:
+        logger.exception("AI incident analysis failed")
+
         raise HTTPException(
             status_code=502,
-            detail="AI incident analysis service failed. "
-                   "Check the Vertex AI connection and application logs.",
+            detail="AI incident analysis service failed. Check the Vertex AI connection and application logs."
         ) from exc

@@ -1,0 +1,26 @@
+# Git
+.git/
+.gitignore
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+
+# Testing and cache
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Not required for the API container
+notebooks/
+tests/
+frontend/
+knowledge_base/
+
+# Generated local artifacts
+artifacts/
